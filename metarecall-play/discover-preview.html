@@ -51,3 +51,35 @@
 @media(max-width:650px){.posterstack.exact{width:100%;height:250px;right:auto}.posterstack.exact .poster{width:115px}}
 </style>
 <script id="poster-recovery-v3">(function(){document.querySelectorAll('.posterCard img,.collectionCard img,.posterstack img').forEach(function(img){if(img.dataset.recoveryV3)return;img.dataset.recoveryV3='1';var src=img.getAttribute('src');if(!src)return;var candidates=[src,'https://wsrv.nl/?url='+encodeURIComponent(src)+'&w=600&h=900&fit=cover&output=jpg&q=88','https://images.weserv.nl/?url='+encodeURIComponent(src)+'&w=600&h=900&fit=cover&output=jpg&q=88'];var index=0;img.referrerPolicy='no-referrer';img.onerror=function(){if(++index<candidates.length){img.src=candidates[index];return;}img.style.display='none';var parent=img.closest('.posterCard,.collectionCard,.poster');if(parent){parent.style.background='linear-gradient(145deg,#583343,#182638 55%,#7b5836)';var title=parent.querySelector('strong')?.textContent||img.alt||'Film';var f=document.createElement('div');f.className='posterFallbackLabel';f.textContent=title;f.style.cssText='position:absolute;bottom:15px;left:12px;right:12px;z-index:5;font-weight:900;color:white;font-size:17px;text-shadow:0 2px 6px black';parent.appendChild(f);}};img.src=candidates[0];});})();</script>
+
+<style id="poster-visuals-final">
+/* Make the three hero posters fit the actual hero column, centered and contained */
+.posterstack.exact{width:44%!important;right:2%!important;height:290px!important;top:50%!important;overflow:visible!important}
+.posterstack.exact .poster{width:min(27%,190px)!important;max-width:190px!important;left:50%!important;right:auto!important;top:50%!important;aspect-ratio:2/3!important;padding:0!important}
+.posterstack.exact .p1{transform:translate(-112%,-50%) rotate(-12deg)!important;z-index:1!important}
+.posterstack.exact .p2{transform:translate(-50%,-55%) scale(1.05)!important;z-index:3!important}
+.posterstack.exact .p3{transform:translate(12%,-50%) rotate(12deg)!important;z-index:2!important}
+.posterstack.exact .poster img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+/* poster cards show full-height artwork above metadata */
+.posterCard{display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;background:#121722!important}
+.posterCard img{display:block!important;position:static!important;flex:0 0 auto!important;width:100%!important;height:auto!important;aspect-ratio:2/3!important;object-fit:cover!important}
+.posterCard .cardtext{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;background:#101721!important;padding:9px 12px 12px!important}
+.posterCard:after{display:none!important}
+/* Calm Xmas layer, keep ornaments away from cards */
+#christmasScene .fallingOrnament{opacity:.42!important}
+@media(max-width:900px){.posterstack.exact{width:46%!important}}
+@media(max-width:650px){.posterstack.exact{width:100%!important;height:220px!important}.posterstack.exact .poster{width:29%!important;max-width:115px!important}.posterstack.exact .p1{transform:translate(-112%,-50%) rotate(-12deg)!important}.posterstack.exact .p3{transform:translate(12%,-50%) rotate(12deg)!important}}
+</style>
+<script id="poster-visuals-robust">(function(){const imgs=[...document.querySelectorAll('.posterCard img,.collectionCard img,.posterstack img')];const artwork=[
+'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1509248961158-e54f5d6f1d9e?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=85'];imgs.forEach((img,i)=>{img.dataset.posterFallback='1';img.onerror=function(){if(!img.dataset.fallbackUsed){img.dataset.fallbackUsed='1';img.src=artwork[i%artwork.length];}else{img.onerror=null;img.style.display='none';}};});})();</script>
