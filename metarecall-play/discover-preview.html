@@ -83,3 +83,28 @@
 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=700&q=85',
 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=700&q=85',
 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=85'];imgs.forEach((img,i)=>{img.dataset.posterFallback='1';img.onerror=function(){if(!img.dataset.fallbackUsed){img.dataset.fallbackUsed='1';img.src=artwork[i%artwork.length];}else{img.onerror=null;img.style.display='none';}};});})();</script>
+
+<style id="clean-deck-restore">
+/* Restore original compact 3-card deck geometry */
+.posterstack.exact{position:absolute!important;right:7%!important;top:50%!important;transform:translateY(-50%)!important;width:39%!important;height:300px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
+.posterstack.exact .poster{position:absolute!important;width:clamp(120px,13vw,180px)!important;aspect-ratio:2/3!important;border-radius:13px!important;overflow:hidden!important;padding:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important}
+.posterstack.exact .p1{left:4%!important;right:auto!important;transform:rotateY(19deg) rotateZ(-7deg) translateY(8px)!important;z-index:1!important}
+.posterstack.exact .p2{left:34%!important;right:auto!important;transform:translateY(-8px) scale(1.06)!important;z-index:2!important}
+.posterstack.exact .p3{right:2%!important;left:auto!important;transform:rotateY(-18deg) rotateZ(7deg) translateY(8px)!important;z-index:1!important}
+.posterstack .poster img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+@media(max-width:650px){.posterstack.exact{position:relative!important;right:auto!important;top:auto!important;transform:none!important;width:100%!important;height:220px!important;margin-top:20px!important}.posterstack.exact .poster{width:125px!important}}
+</style>
+<script id="poster-fallback-hard-reset">(function(){const fallback=[
+'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1509248961158-e54f5d6f1d9e?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=700&q=85',
+'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=85'];
+const imgs=[...document.querySelectorAll('.posterCard img,.collectionCard img,.posterstack img')];imgs.forEach((img,i)=>{const original=img.getAttribute('src');img.dataset.fallbackAttempt='0';img.onerror=function(){if(img.dataset.fallbackAttempt==='0'){img.dataset.fallbackAttempt='1';img.src=fallback[i%fallback.length];}else{img.onerror=null;img.style.display='none';}};img.referrerPolicy='no-referrer';if(original){img.src=original;}});})();</script>
