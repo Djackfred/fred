@@ -1,13 +1,13 @@
 {
   "name": "METARECALL PLAY",
-  "short_name": "MR PLAY",
+  "short_name": "METARECALL PLAY",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#030609",
   "theme_color": "#041a14",
   "icons": [
     {
-      "src": "share.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
