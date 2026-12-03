@@ -1,21 +1,21 @@
 package fr.metarecall.parkai
 
 import android.Manifest
+import android.app.Activity
 import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.webkit.GeolocationPermissions
 import android.webkit.WebChromeClient
 import android.webkit.WebView
-import androidx.activity.ComponentActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
 import android.webkit.WebResourceRequest
-import androidx.webkit.WebResourceResponse
+import android.webkit.WebResourceResponse
 
-class MainActivity : ComponentActivity() {
+class MainActivity : Activity() {
     private lateinit var webView: WebView
     private lateinit var assetLoader: WebViewAssetLoader
     private var geoCallback: GeolocationPermissions.Callback? = null
