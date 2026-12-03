@@ -7,13 +7,12 @@ import android.os.Bundle
 import android.webkit.GeolocationPermissions
 import android.webkit.WebChromeClient
 import android.webkit.WebView
-import android.webkit.WebViewClient
 import androidx.activity.ComponentActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
-import androidx.webkit.WebResourceRequest
+import android.webkit.WebResourceRequest
 import androidx.webkit.WebResourceResponse
 
 class MainActivity : ComponentActivity() {
