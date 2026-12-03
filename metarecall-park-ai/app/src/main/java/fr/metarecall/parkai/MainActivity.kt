@@ -54,13 +54,6 @@ class MainActivity : Activity() {
             }
         }
         setContentView(webView)
-        if (!hasLocationPermission()) {
-            ActivityCompat.requestPermissions(
-                this,
-                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
-                LOCATION_REQUEST
-            )
-        }
         webView.loadUrl("https://appassets.androidplatform.net/assets/index.html")
     }
 
