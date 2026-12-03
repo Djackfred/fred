@@ -1,14 +1,30 @@
 # METARECALL PARK AI
 
-Prototype Android natif Kotlin + Jetpack Compose.
+Application Android communautaire de signalement des départs de stationnement, inspirée du principe décrit pour Tupar dans l'article du Bien Public.
 
-- Application Android 8.0+ (API 26), testée à compiler par GitHub Actions.
-- Interface de démonstration, liste de parkings fictive et navigation Google Maps.
-- Signalement local simulé.
-- Les disponibilités, scores et positions de places affichés dans cette version sont des exemples et ne sont pas des données temps réel.
+## Fonctionnalités présentes dans cette version
+- Carte réelle OpenStreetMap avec attribution.
+- Géolocalisation Android avec autorisation utilisateur.
+- Recherche d'adresse via Nominatim.
+- Bouton « Je pars » : publication d'un signalement géolocalisé.
+- Consultation des signalements actifs à proximité, actualisés automatiquement.
+- Expiration des signalements après 5 minutes et purge côté base de données.
+- Aucun compte à créer et aucune publicité.
+- Aucun numéro de plaque, modèle de véhicule ou donnée personnelle demandé.
+
+## Architecture
+- Android natif : Kotlin + WebViewAssetLoader.
+- Carte : Leaflet + tuiles OpenStreetMap.
+- API communautaire : Supabase REST.
+- Base de données : table parking_departures avec RLS activé et droits limités aux lectures et insertions anonymes.
+- Rafraîchissement des signalements toutes les 7 secondes.
+
+## Limites à connaître
+- Un signalement indique qu'un conducteur déclare quitter une place ; il ne garantit pas que la place sera encore libre à l'arrivée.
+- Le service dépend d'une communauté locale active et d'une connexion Internet.
+- Les parkings publics officiels (ex. DiviaPark) ne sont pas encore intégrés.
+- Les notifications push natives et le fonctionnement en arrière-plan ne sont pas encore intégrés.
+- Le prototype doit être testé sur plusieurs appareils et en conditions réelles avant une diffusion publique.
 
 ## Compilation
-Le workflow GitHub Actions `Build METARECALL PARK AI APK` compile un APK debug et le publie comme artefact téléchargeable.
-
-## À réaliser avant production
-Connecter les flux officiels DiviaPark, un backend de signalements communautaires, la géolocalisation avec consentement, les notifications et un moteur de prédiction validé.
+Le workflow GitHub Actions `Build METARECALL PARK AI APK` génère un APK Android debug téléchargeable dans les artefacts.
