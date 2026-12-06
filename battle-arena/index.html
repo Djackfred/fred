@@ -73,7 +73,7 @@ for(let i=0;i<65;i++)rock(rand(-350,350),rand(-350,350),rand(1.5,5));
 function fence(x,z,len,rot=0){
  const g=new THREE.Group();for(let i=0;i<=len;i+=2.4)block(i,0.65,0,.22,1.3,.22,0x8b5a36,g);
  block(len/2,.95,0,len,.18,.18,0xb47a45,g);block(len/2,.38,0,len,.18,.18,0xb47a45,g);
- g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);for(let i=0;i<=len;i+=2.4)addWorldCollider(x+Math.sin(rot)*i,z+Math.cos(rot)*i,.38,.38,rot);addWorldCollider(x+Math.sin(rot)*len/2,z+Math.cos(rot)*len/2,len/2,.16,rot);
+ g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);for(let i=0;i<=len;i+=2.4)addWorldCollider(x+Math.cos(rot)*i,z-Math.sin(rot)*i,.38,.38,rot);addWorldCollider(x+Math.cos(rot)*len/2,z-Math.sin(rot)*len/2,len/2,.16,rot);
 }
 fence(-70,-28,14,.2);fence(75,-62,12,-.4);fence(-112,85,16,.6);
 function makeDude(color=0x8b6846){
