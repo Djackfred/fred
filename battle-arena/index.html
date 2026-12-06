@@ -12,10 +12,10 @@ const $=id=>document.getElementById(id),rand=(a,b)=>a+Math.random()*(b-a),clamp=
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bd2e9);scene.fog=new THREE.Fog(0x9bd2e9,100,430);
 const camera=new THREE.PerspectiveCamera(67,innerWidth/innerHeight,.1,900);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xe4f7ff,0x587044,2.1));const sun=new THREE.DirectionalLight(0xfff1d2,3.2);sun.position.set(-90,140,80);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-160;sun.shadow.camera.right=160;sun.shadow.camera.top=160;sun.shadow.camera.bottom=-160;scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xe4f7ff,0x587044,2.1));const sun=new THREE.DirectionalLight(0xfff1d2,3.2);sun.position.set(-90,140,80);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-160;sun.shadow.camera.right=160;sun.shadow.camera.top=160;sun.shadow.camera.bottom=-160;sun.shadow.camera.near=1;sun.shadow.camera.far=420;sun.shadow.bias=-0.00018;sun.shadow.normalBias=0.025;scene.add(sun);
 const mat=(color,rough=.85)=>new THREE.MeshStandardMaterial({color,roughness:rough});
 const grass=mat(0x5b9b48),darkGrass=mat(0x3f783e),sand=mat(0xd5c18b),wood=mat(0x8b5835),roof=mat(0x9b4935),wallmat=mat(0xe2d2ad),leafMats=[mat(0x2f7546),mat(0x43894b),mat(0x5a9a4f)],trunk=mat(0x765034);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(900,900,1,1),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-1;ground.receiveShadow=true;scene.add(ground);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(900,900,1,1),grass);ground.rotation.x=-Math.PI/2;ground.position.y=0;ground.receiveShadow=true;scene.add(ground);
 function hill(x,z,sx,sy,sz,color=0x638d4c){let o=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),mat(color));o.position.set(x,sy*.35,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;scene.add(o)}
 for(let i=0;i<24;i++)hill(rand(-390,390),rand(-390,390),rand(22,65),rand(7,22),rand(24,70),i%3?0x638e4e:0x769c58);
 const water=new THREE.Mesh(new THREE.PlaneGeometry(1800,1800),new THREE.MeshStandardMaterial({color:0x3c9fc1,roughness:.35,metalness:.1}));water.rotation.x=-Math.PI/2;water.position.y=-4;scene.add(water);
@@ -71,7 +71,7 @@ function makeDude(color=0x8b6846){
  for(const side of [-1,1]){
   const lp=new THREE.Group();lp.position.set(side*.34,1.35,0);g.add(lp);
   add(new THREE.CapsuleGeometry(.25,.78,5,12),tweed,lp,0,-.43,0);
-  add(new THREE.BoxGeometry(.5,.27,.76),boots,lp,0,-.91,-.12);
+  add(new THREE.BoxGeometry(.5,.27,.76),boots,lp,0,-1.2,-.12);
   legs.push(lp);
   const ap=new THREE.Group();ap.position.set(side*.68,2.58,0);g.add(ap);
   add(new THREE.CapsuleGeometry(.2,.72,5,12),tweed,ap,0,-.38,0);
