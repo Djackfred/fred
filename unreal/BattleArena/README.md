@@ -1,15 +1,19 @@
-# METARECALL BATTLE ARENA — Unreal project bootstrap
+# METARECALL BATTLE ARENA — Unreal starter project
 
-This folder is reserved for the Unreal Engine project. The binary `.uproject`, Content assets and packaged builds must be generated with Unreal Editor / Unreal Automation Tool on a machine with a compatible Unreal Engine installation.
+## Current source scaffold
+- Unreal project descriptor and C++ game/editor targets.
+- Third-person character with camera boom and Enhanced Input bindings.
+- Arena GameMode.
+- No compiled binaries or generated Unreal assets are included.
 
-## Bootstrap
+## Open in Unreal
+Use Unreal Engine 5.6, generate project files, then build the BattleArenaEditor target in Visual Studio.
+Create a Blueprint child of ABArenaCharacter and assign Enhanced Input assets:
+- Move: Axis2D
+- Look: Axis2D
+- Jump: Digital
 
-1. Install a supported Unreal Engine 5 release and the required C++ toolchain.
-2. In Unreal Editor, create a **Games → Third Person → Blueprint** project named `BattleArena` in this folder (or create a C++ project if native gameplay modules are required).
-3. Enable Enhanced Input. Add the Pixel Streaming plugin only after confirming compatibility with the chosen engine release.
-4. Create `Maps/Arena_Island` and migrate original METARECALL assets and gameplay systems.
-5. Package a development build and verify local play before enabling Pixel Streaming.
+Create /Game/Maps/Arena_Main, place a PlayerStart, and set the project GameMode to ABArenaGameMode.
 
-See `../../docs/UNREAL_BROWSER_MIGRATION.md` for the target browser streaming topology, deployment constraints and acceptance gates.
-
-No Unreal project binary or compiled game is included yet; this README is the integration bootstrap only.
+## Important
+The Enhanced Input assets, map, animations, weapons, bots, UI and Pixel Streaming configuration still need to be created in Unreal Editor. This scaffold has not been compiled or runtime-tested here. It is not yet a playable Unreal build.
