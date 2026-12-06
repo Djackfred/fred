@@ -31,50 +31,59 @@ for(let i=0;i<185;i++){let x=rand(-380,380),z=rand(-380,380);if(Math.hypot(x,z)<
 function house(x,z,s=1){const g=new THREE.Group();let base=new THREE.Mesh(new THREE.BoxGeometry(15*s,8*s,12*s),wallmat);base.position.y=4*s;base.castShadow=true;base.receiveShadow=true;g.add(base);let r=new THREE.Mesh(new THREE.ConeGeometry(11*s,5*s,4),roof);r.rotation.y=Math.PI/4;r.position.y=10.2*s;r.castShadow=true;g.add(r);let door=new THREE.Mesh(new THREE.BoxGeometry(2.2*s,4.2*s,.25),wood);door.position.set(0,2.1*s,6.12*s);g.add(door);for(let xx of [-4,4]){let w=new THREE.Mesh(new THREE.BoxGeometry(2.2*s,2.1*s,.3),mat(0x77c8d8,.3));w.position.set(xx,4.8*s,6.13*s);g.add(w)}g.position.set(x,0,z);scene.add(g);return g}
 house(-52,-48,1.3);house(62,-82,1.05);house(88,42,.9);house(-105,70,1.15);house(12,115,.85);
 function rock(x,z,s){let o=new THREE.Mesh(new THREE.DodecahedronGeometry(s,0),mat(0x777e70));o.position.set(x,s*.55,z);o.rotation.set(rand(0,1),rand(0,3),rand(0,1));o.castShadow=true;scene.add(o)}for(let i=0;i<65;i++)rock(rand(-350,350),rand(-350,350),rand(1.5,5));
-function makeDude(color=0x2d8ca5){
- const g=new THREE.Group(),skin=mat(0xe9b994),shirt=mat(color),pants=mat(0x26374a),boots=mat(0x202832),dark=mat(0x18242b),accent=mat(0xf2c84b),metal=mat(0x56636a,.42);
+function makeDude(color=0x8b6846){
+ const g=new THREE.Group(),skin=mat(0x75452f),shirt=mat(color),pants=mat(0x57432f),boots=mat(0x30251e),dark=mat(0x241d19),gold=mat(0xb78b4b),leather=mat(0x493023);
  const add=(geo,material,parent=g,x=0,y=0,z=0)=>{const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
- // silhouette héroïque stylisée : tête légèrement surdimensionnée, torse compact, bottes et accessoires colorés
+ // Texture pied-de-poule générée procéduralement : aucun fichier externe requis.
+ const c=document.createElement('canvas');c.width=c.height=128;const cx=c.getContext('2d');cx.fillStyle='#b69a72';cx.fillRect(0,0,128,128);
+ for(let y=0;y<128;y+=16)for(let x=0;x<128;x+=16){cx.fillStyle='#49382b';cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+8,y);cx.lineTo(x+16,y+8);cx.lineTo(x+16,y+16);cx.lineTo(x+8,y+16);cx.lineTo(x,y+8);cx.closePath();cx.fill();cx.fillStyle='#e2cfaa';cx.fillRect(x+5,y+5,5,5)}
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(2,2);
+ const tweed=new THREE.MeshStandardMaterial({map:tex,roughness:.96});
  const pelvis=add(new THREE.BoxGeometry(1.02,.48,.62),pants,g,0,1.42,0);
- const torso=add(new THREE.CapsuleGeometry(.66,.88,5,12),shirt,g,0,2.25,0);torso.scale.set(1.08,1,0.82);
- add(new THREE.BoxGeometry(1.12,.16,.68),dark,g,0,1.68,0);
- const belt=add(new THREE.BoxGeometry(.8,.16,.69),accent,g,0,1.58,0);
- const head=add(new THREE.SphereGeometry(.48,18,14),skin,g,0,3.38,0);head.scale.set(1,1.08,.92);
- // cheveux, sourcils et yeux expressifs
- const hair=add(new THREE.SphereGeometry(.5,16,10,0,Math.PI*2,0,Math.PI*.58),mat(0x382a22),g,0,3.55,-.02);
- add(new THREE.SphereGeometry(.2,10,8),mat(0x382a22),g,-.32,3.68,.12);
- for(const side of [-1,1]){add(new THREE.SphereGeometry(.055,8,6),mat(0x202b30),g,side*.17,3.42,.425);add(new THREE.BoxGeometry(.14,.045,.045),mat(0x49332a),g,side*.17,3.53,.43)}
- add(new THREE.BoxGeometry(.22,.08,.08),mat(0x9a5746),g,0,3.18,.43);
- // foulard et col
- add(new THREE.TorusGeometry(.43,.11,8,16),accent,g,0,2.88,0);
- // sac à dos et pochettes
- const pack=add(new THREE.BoxGeometry(.72,.92,.35),mat(0x344c43),g,0,2.35,.48);
- add(new THREE.BoxGeometry(.48,.28,.12),accent,g,0,2.2,.69);
- add(new THREE.BoxGeometry(.16,.42,.13),dark,g,-.48,2.05,.08);add(new THREE.BoxGeometry(.16,.42,.13),dark,g,.48,2.05,.08);
+ add(new THREE.BoxGeometry(1.16,1.05,.72),tweed,g,0,2.28,0);
+ // Veste, revers, gilet et cravate
+ add(new THREE.BoxGeometry(1.2,.18,.76),leather,g,0,2.78,0);
+ for(const side of [-1,1]){const lapel=add(new THREE.BoxGeometry(.32,.82,.09),gold,g,side*.28,2.42,.39);lapel.rotation.z=side*.28}
+ add(new THREE.BoxGeometry(.72,.72,.08),tweed,g,0,2.35,.405);
+ add(new THREE.BoxGeometry(.12,.62,.08),dark,g,0,2.48,.47);
+ for(let y=2.2;y<2.68;y+=.16)add(new THREE.SphereGeometry(.035,8,6),gold,g,.12,y,.49);
+ add(new THREE.BoxGeometry(.98,.15,.68),leather,g,0,1.62,0);
+ add(new THREE.BoxGeometry(.2,.2,.08),gold,g,0,1.62,.39);
+ // Tête et coiffure blond platine au carré
+ const head=add(new THREE.SphereGeometry(.43,24,18),skin,g,0,3.43,.02);head.scale.set(.92,1.12,.9);
+ const hairmat=mat(0xe5d19b,.72);
+ const cap=add(new THREE.SphereGeometry(.49,24,16,0,Math.PI*2,0,Math.PI*.58),hairmat,g,0,3.62,-.015);cap.scale.set(1.05,1.12,1);
+ for(const side of [-1,1]){const lock=add(new THREE.CapsuleGeometry(.13,.55,6,10),hairmat,g,side*.39,3.35,.015);lock.rotation.z=side*.08}
+ add(new THREE.BoxGeometry(.68,.13,.12),hairmat,g,0,3.84,.12);
+ // Visage, yeux, nez et moustache blonde iconique
+ for(const side of [-1,1]){add(new THREE.SphereGeometry(.045,10,8),mat(0x171411),g,side*.15,3.48,.405);add(new THREE.BoxGeometry(.15,.035,.045),dark,g,side*.15,3.56,.405)}
+ add(new THREE.SphereGeometry(.075,10,8),skin,g,0,3.34,.43);
+ const mustacheMat=mat(0xd8bd83);
+ for(const side of [-1,1]){const curl=new THREE.TorusGeometry(.105,.045,8,14,Math.PI*1.35);const m=add(curl,mustacheMat,g,side*.105,3.25,.47);m.rotation.z=side===1?-.22:Math.PI+.22}
+ add(new THREE.BoxGeometry(.18,.025,.025),mustacheMat,g,0,3.24,.47);
+ add(new THREE.BoxGeometry(.42,.12,.08),mat(0xf0e9dc),g,0,2.98,.34);
+ add(new THREE.TorusGeometry(.42,.075,8,18),dark,g,0,2.9,0);
+ // Ceinture et pochettes cuir
+ add(new THREE.BoxGeometry(.9,.18,.7),leather,g,0,1.55,0);
+ for(let i=0;i<3;i++)add(new THREE.BoxGeometry(.2,.28,.16),leather,g,-.35+i*.23,1.78,.42);
+ add(new THREE.BoxGeometry(.3,.55,.18),leather,g,.58,1.1,.18);
  const legs=[],arms=[];
  for(const side of [-1,1]){
-   const legPivot=new THREE.Group();legPivot.position.set(side*.34,1.35,0);g.add(legPivot);
-   add(new THREE.CapsuleGeometry(.25,.78,4,10),pants,legPivot,0,-.43,0);
-   add(new THREE.BoxGeometry(.5,.27,.76),boots,legPivot,0,-.91,-.12);
-   add(new THREE.BoxGeometry(.5,.09,.78),metal,legPivot,0,-.99,-.12);
-   add(new THREE.BoxGeometry(.12,.34,.18),accent,legPivot,side*.19,-.4,.16);
-   legs.push(legPivot);
-   const armPivot=new THREE.Group();armPivot.position.set(side*.69,2.58,0);g.add(armPivot);
-   add(new THREE.CapsuleGeometry(.2,.72,4,10),shirt,armPivot,0,-.38,0);
-   add(new THREE.SphereGeometry(.24,10,8),skin,armPivot,0,-.78,-.02);
-   add(new THREE.BoxGeometry(.48,.22,.46),metal,armPivot,side*.02,-.16,0);
-   add(new THREE.BoxGeometry(.43,.12,.43),accent,armPivot,side*.02,-.19,0);
-   arms.push(armPivot);
+  const lp=new THREE.Group();lp.position.set(side*.34,1.35,0);g.add(lp);
+  add(new THREE.CapsuleGeometry(.25,.78,5,12),tweed,lp,0,-.43,0);
+  add(new THREE.BoxGeometry(.5,.27,.76),boots,lp,0,-.91,-.12);
+  legs.push(lp);
+  const ap=new THREE.Group();ap.position.set(side*.68,2.58,0);g.add(ap);
+  add(new THREE.CapsuleGeometry(.2,.72,5,12),tweed,ap,0,-.38,0);
+  add(new THREE.SphereGeometry(.2,12,10),skin,ap,0,-.78,-.02);
+  arms.push(ap);
  }
- // fusil stylisé tenu devant le torse
- const weapon=new THREE.Group();weapon.position.set(.48,2.35,-.28);g.add(weapon);
- add(new THREE.BoxGeometry(.2,.2,1.35),mat(0x303a40,.38),weapon,0,0,-.42);
- add(new THREE.BoxGeometry(.24,.28,.48),mat(0x53616a,.4),weapon,0,.03,-.12);
- add(new THREE.BoxGeometry(.12,.42,.2),mat(0x273139),weapon,0,-.26,-.1);
- add(new THREE.CylinderGeometry(.055,.055,.62,10),mat(0x151b20),weapon,0,.02,-1.28).rotation.x=Math.PI/2;
- add(new THREE.BoxGeometry(.24,.08,.24),accent,weapon,0,.17,-.42);
- g.userData={legs,arms,weapon,animOffset:Math.random()*6.28};
- return g;
+ // Arme court et discret, cohérent avec l'univers Battle Arena
+ const weapon=new THREE.Group();weapon.position.set(.48,2.3,-.28);g.add(weapon);
+ add(new THREE.BoxGeometry(.18,.18,1.1),mat(0x292d30,.42),weapon,0,0,-.42);
+ add(new THREE.BoxGeometry(.22,.25,.35),leather,weapon,0,-.02,-.1);
+ add(new THREE.CylinderGeometry(.045,.045,.5,10),dark,weapon,0,.02,-1.05).rotation.x=Math.PI/2;
+ g.userData={legs,arms,weapon,animOffset:Math.random()*6.28};return g;
 }
 let player,bots=[],bullets=[],pickups=[],builds=[],zone,stormRing=null,active=false,last=0,elapsed=0,kills=0,ammo=24,reload=0,fireCd=0,yaw=0,pitch=.12,keys={},mouseDown=false,joy={x:0,y:0},joyPointer=null,camDist=8;
 const raycaster=new THREE.Raycaster(),center=new THREE.Vector2(0,0);
