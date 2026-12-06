@@ -1,0 +1,22 @@
+name: METARECALL CLOUD FACTORY
+on:
+  push:
+    branches: [metarecall-battle-arena]
+  pull_request:
+    branches: [metarecall-battle-arena]
+  workflow_dispatch:
+concurrency:
+  group: metarecall-cloud-factory-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  verify-web-prototype:
+    name: Verify browser prototype
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Check HTML structure and critical game systems
+        run: node .github/scripts/verify-battle-arena.mjs
