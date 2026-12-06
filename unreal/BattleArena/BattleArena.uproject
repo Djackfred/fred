@@ -1,0 +1,8 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.6",
+  "Category": "Games",
+  "Description": "METARECALL BATTLE ARENA - original third-person battle arena prototype",
+  "Modules": [{"Name":"BattleArena","Type":"Runtime","LoadingPhase":"Default"}],
+  "Plugins": [{"Name":"EnhancedInput","Enabled":true}]
+}
