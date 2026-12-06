@@ -9,8 +9,7 @@ public class METARECALLOpenWorld : ModuleRules
         {
             "Core", "CoreUObject", "Engine", "InputCore",
             "EnhancedInput", "AIModule", "GameplayTasks",
-            "NavigationSystem", "StateTreeModule", "GameplayStateTreeModule",
-            "ChaosVehicles", "UMG"
+            "NavigationSystem", "UMG"
         });
     }
 }
