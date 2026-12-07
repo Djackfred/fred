@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07131f"><title>METARECALL PARK AI</title>
+<meta name="theme-color" content="#07131f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PARK AI"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.svg"><title>METARECALL PARK AI</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bg:#07131f;--panel:#102333;--panel2:#183449;--mint:#42e6b2;--cyan:#56c8f5;--text:#f4f8fb;--muted:#a9bac7;--line:#294252;--danger:#ff8c80}
@@ -62,4 +62,5 @@ async function publishDeparture(){if(!userPosition){toast("Votre position est nÃ
 async function searchAddress(){const q=$("search").value.trim();if(!q)return;const b=$("searchBtn");b.disabled=true;try{const u="https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(q);const r=await fetch(u,{headers:{Accept:"application/json"}});const a=await r.json();if(!a.length){toast("Adresse introuvable.");return}const p=[Number(a[0].lat),Number(a[0].lon)];map.setView(p,16);$("status").textContent=a[0].display_name.split(",").slice(0,2).join(",")}catch(e){toast("Recherche indisponible. RÃ©essayez.")}finally{b.disabled=false}}
 $("leave").addEventListener("click",publishDeparture);$("refresh").addEventListener("click",loadSignals);$("locate").addEventListener("click",locate);$("searchBtn").addEventListener("click",searchAddress);$("search").addEventListener("keydown",e=>{if(e.key==="Enter")searchAddress()});
 initMap();locate();loadSignals();setInterval(loadSignals,7000);
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script></body></html>
