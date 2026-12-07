@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07131f"><title>METARECALL PARK AI</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#07131f;--panel:#102333;--panel2:#183449;--mint:#42e6b2;--cyan:#56c8f5;--text:#f4f8fb;--muted:#a9bac7;--line:#294252;--danger:#ff8c80}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{display:flex;flex-direction:column;overflow:hidden}.top{padding:14px 18px 10px;display:flex;align-items:center;gap:12px;background:var(--bg)}
+.logo{width:44px;height:44px;border-radius:50%;background:var(--mint);color:#06151d;display:grid;place-items:center;font-size:26px;font-weight:900}
+.brand{font-weight:900;letter-spacing:1.6px;font-size:16px}.sub{color:var(--mint);font-size:10px;font-weight:800;letter-spacing:3px;margin-top:1px}
+.pill{margin-left:auto;border:1px solid #275343;color:var(--mint);padding:6px 9px;border-radius:30px;font-size:10px;font-weight:800}
+.intro{padding:5px 18px 13px}.intro h1{font-size:22px;line-height:1.15;margin:5px 0 5px}.intro p{font-size:12px;color:var(--muted);margin:0}
+.searchbar{margin:0 16px 10px;background:var(--panel);border:1px solid #1c394b;border-radius:14px;display:flex;align-items:center;padding:0 12px;gap:8px}
+.searchbar input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);font-size:14px;padding:13px 0}.searchbar button{background:none;border:0;color:var(--mint);font-size:20px;padding:6px}
+.mapwrap{position:relative;margin:0 12px;border-radius:18px;overflow:hidden;border:1px solid #284353;flex:1;min-height:180px}
+#map{height:100%;width:100%;background:#dce7e9}.leaflet-container{font:12px system-ui}.leaflet-control-attribution{font-size:8px!important}
+.map-status{position:absolute;z-index:500;top:10px;left:10px;background:#07131fe8;padding:7px 10px;border-radius:20px;font-size:10px;color:var(--mint);font-weight:700}
+.locate{position:absolute;z-index:500;right:10px;bottom:12px;background:#07131fee;border:1px solid #456071;color:var(--text);border-radius:12px;width:42px;height:42px;font-size:19px}
+.panel{padding:12px 16px 8px;background:var(--bg);max-height:34vh;display:flex;flex-direction:column}
+.rowhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.rowhead strong{font-size:15px}.rowhead span{font-size:10px;color:var(--muted)}
+.list{overflow:auto;min-height:34px}.empty{font-size:12px;color:var(--muted);padding:9px 2px}
+.signal{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid #1d394b;border-radius:12px;padding:9px 11px;margin-bottom:7px}
+.pin{width:34px;height:34px;border-radius:50%;background:var(--mint);color:#07131f;display:grid;place-items:center;font-weight:900}
+.sigtext{flex:1;min-width:0}.sigtext b{display:block;font-size:12px}.sigtext small{color:var(--muted);font-size:10px}.dist{color:var(--mint);font-size:11px;font-weight:800}
+.actions{display:flex;gap:9px;padding:8px 14px 14px;background:var(--bg)}
+.action{flex:1;border:0;border-radius:14px;padding:13px 8px;font-size:13px;font-weight:850}
+.primary{background:var(--mint);color:#07131f}.secondary{background:var(--panel2);color:var(--text);border:1px solid #345265}
+.action:disabled{opacity:.5}.foot{padding:0 16px 9px;text-align:center;color:#8da2b1;font-size:9px;background:var(--bg)}
+.toast{position:absolute;z-index:1000;bottom:100px;left:18px;right:18px;padding:12px 14px;background:#163747;border:1px solid #3b6575;border-radius:12px;font-size:12px;display:none}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#102333;color:#f4f8fb}.leaflet-popup-content{margin:10px 12px}
+@media(min-width:700px){body{max-width:520px;margin:auto;border-left:1px solid #294252;border-right:1px solid #294252}}
+</style></head>
+<body>
+<header class="top"><div class="logo">P</div><div><div class="brand">METARECALL</div><div class="sub">PARK AI</div></div><div class="pill">COMMUNAUTÉ LIVE</div></header>
+<section class="intro"><h1>Une place se libère ?<br>Faites circuler l'info.</h1><p>La carte des départs signalés près de vous, sans compte ni publicité.</p></section>
+<div class="searchbar"><span style="color:var(--mint)">⌕</span><input id="search" placeholder="Adresse, rue, ville…" autocomplete="off"><button id="searchBtn" aria-label="Rechercher">➜</button></div>
+<div class="mapwrap"><div id="map"></div><div class="map-status" id="status">Recherche de votre position…</div><button class="locate" id="locate" aria-label="Ma position">◎</button></div>
+<section class="panel"><div class="rowhead"><strong>Places qui se libèrent</strong><span id="count">Actualisation…</span></div><div class="list" id="signals"><div class="empty">Recherche des départs à proximité…</div></div></section>
+<div class="actions"><button class="action secondary" id="refresh">↻ Actualiser</button><button class="action primary" id="leave">🚗 JE PARS</button></div>
+<div class="foot">Position de départ approximative · Sans inscription · Signalements expirant après 5 minutes</div>
+<div class="toast" id="toast"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const API="https://kqwjhmestenxmwjvkrxn.supabase.co";
+const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtxd2pobWVzdGVueG13anZrcnhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTc1MzUsImV4cCI6MjExMTg5MzUzNX0.Xooko3EdMAmFk67OatKVyahZwK50d0k0cpOSFgu7IiQ";
+const DEFAULT=[47.3220,5.0415]; // Dijon, utilisé uniquement avant autorisation GPS
+let map, userPosition=null, userMarker=null, circle=null, markers={}, signals=[], lastSent=0;
+function getDeviceId(){let id=localStorage.getItem("mr_park_device_id");if(!id){id=(crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16)}));localStorage.setItem("mr_park_device_id",id)}return id}
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",3500)}
+function distance(a,b){const R=6371000,rad=x=>x*Math.PI/180;const dLat=rad(b[0]-a[0]),dLon=rad(b[1]-a[1]);const q=Math.sin(dLat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLon/2)**2;return 2*R*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))}
+function fmtAge(iso){const s=Math.max(0,Math.floor((Date.now()-new Date(iso).getTime())/1000));return s<60?"il y a "+s+" s":"il y a "+Math.floor(s/60)+" min"}
+function initMap(){map=L.map("map",{zoomControl:false}).setView(DEFAULT,15);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);L.control.zoom({position:"topright"}).addTo(map)}
+function setPosition(lat,lon,center=false){userPosition=[lat,lon];if(!userMarker)userMarker=L.circleMarker(userPosition,{radius:8,color:"#fff",weight:3,fillColor:"#3289ff",fillOpacity:1}).addTo(map).bindPopup("Votre position");else userMarker.setLatLng(userPosition);if(!circle)circle=L.circle(userPosition,{radius:900,color:"#3289ff",weight:1,fillOpacity:.04}).addTo(map);else circle.setLatLng(userPosition);if(center)map.setView(userPosition,16);$("status").textContent="Position active · rayon 900 m";renderSignals()}
+function locate(){if(!navigator.geolocation){$("status").textContent="GPS indisponible";return}navigator.geolocation.getCurrentPosition(p=>setPosition(p.coords.latitude,p.coords.longitude,true),e=>{$("status").textContent="Position non autorisée · carte de Dijon";toast("Autorisez la localisation pour voir les départs autour de vous.")},{enableHighAccuracy:true,timeout:12000,maximumAge:15000})}
+async function loadSignals(){try{const url=API+"/rest/v1/parking_departures?select=id,latitude,longitude,area_label,created_at,expires_at&expires_at=gt."+encodeURIComponent(new Date().toISOString())+"&order=created_at.desc&limit=100";const r=await fetch(url,{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});if(!r.ok)throw new Error("HTTP "+r.status);signals=await r.json();renderSignals()}catch(e){$("count").textContent="Connexion indisponible";$("signals").innerHTML='<div class="empty">Impossible de joindre le service. Vérifiez votre connexion puis actualisez.</div>';}}
+function renderSignals(){if(!map)return;const now=Date.now();signals=signals.filter(s=>new Date(s.expires_at).getTime()>now);Object.values(markers).forEach(m=>map.removeLayer(m));markers={};const origin=userPosition||DEFAULT;const nearby=signals.map(s=>({...s,meters:distance(origin,[s.latitude,s.longitude])})).sort((a,b)=>a.meters-b.meters);nearby.forEach(s=>{const m=L.circleMarker([s.latitude,s.longitude],{radius:10,color:"#fff",weight:2,fillColor:"#16b88a",fillOpacity:.95}).addTo(map);m.bindPopup("<b>🚗 Une place se libère</b><br>"+fmtAge(s.created_at)+"<br><small>Signalement communautaire · à confirmer sur place</small>");markers[s.id]=m});$("count").textContent=nearby.length+" signalement(s) récent(s)";$("signals").innerHTML=nearby.length?nearby.slice(0,8).map(s=>'<div class="signal"><div class="pin">P</div><div class="sigtext"><b>Une place se libère</b><small>'+fmtAge(s.created_at)+' · signalement à confirmer</small></div><div class="dist">'+(s.meters<1000?Math.round(s.meters)+" m":(s.meters/1000).toFixed(1)+" km")+'</div></div>').join(""):'<div class="empty">Aucun départ signalé pour le moment. Activez votre position et revenez consulter la carte dans quelques instants.</div>'}
+function blurCoordinate(value){return Math.round(value*1000)/1000}
+async function publishDeparture(){if(!userPosition){toast("Votre position est nécessaire. Activez le GPS.");locate();return}if(Date.now()-lastSent<30000){toast("Patientez 30 secondes entre deux signalements.");return}const b=$("leave");b.disabled=true;b.textContent="ENVOI…";try{const r=await fetch(API+"/rest/v1/rpc/publish_parking_departure",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({p_latitude:userPosition[0],p_longitude:userPosition[1],p_device_id:getDeviceId()})});if(!r.ok){const txt=await r.text();throw new Error(txt||"HTTP "+r.status)}lastSent=Date.now();toast("Merci ! Votre départ est partagé de façon approximative.");await loadSignals()}catch(e){toast("Le signalement n'a pas pu être envoyé. Réessayez.");}finally{b.disabled=false;b.textContent="🚗 JE PARS"}}
+async function searchAddress(){const q=$("search").value.trim();if(!q)return;const b=$("searchBtn");b.disabled=true;try{const u="https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(q);const r=await fetch(u,{headers:{Accept:"application/json"}});const a=await r.json();if(!a.length){toast("Adresse introuvable.");return}const p=[Number(a[0].lat),Number(a[0].lon)];map.setView(p,16);$("status").textContent=a[0].display_name.split(",").slice(0,2).join(",")}catch(e){toast("Recherche indisponible. Réessayez.")}finally{b.disabled=false}}
+$("leave").addEventListener("click",publishDeparture);$("refresh").addEventListener("click",loadSignals);$("locate").addEventListener("click",locate);$("searchBtn").addEventListener("click",searchAddress);$("search").addEventListener("keydown",e=>{if(e.key==="Enter")searchAddress()});
+initMap();locate();loadSignals();setInterval(loadSignals,7000);
+</script></body></html>
