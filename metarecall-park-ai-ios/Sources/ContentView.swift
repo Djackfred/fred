@@ -19,7 +19,9 @@ struct ParkingWebView: UIViewRepresentable {
         let web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = context.coordinator
         web.uiDelegate = context.coordinator
-        web.isInspectable = true
+        if #available(iOS 16.4, *) {
+            web.isInspectable = true
+        }
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.backgroundColor = UIColor(red: 7/255, green: 19/255, blue: 31/255, alpha: 1)
         web.isOpaque = false
