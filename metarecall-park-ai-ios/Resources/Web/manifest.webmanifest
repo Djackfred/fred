@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "METARECALL PARK AI",
+  "short_name": "PARK AI",
+  "description": "La carte communautaire des places qui se libèrent près de vous.",
+  "lang": "fr-FR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07131f",
+  "theme_color": "#07131f",
+  "icons": [
+    {
+      "src": "./icon-180.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
