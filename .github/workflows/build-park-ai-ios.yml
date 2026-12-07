@@ -23,7 +23,7 @@ jobs:
       - name: Generate Xcode project
         run: cd metarecall-park-ai-ios && xcodegen generate
       - name: Build for iOS Simulator
-        run: cd metarecall-park-ai-ios && xcodebuild -project MetarecallParkAI.xcodeproj -scheme MetarecallParkAI -sdk iphonesimulator -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+        run: cd metarecall-park-ai-ios && xcodebuild -project MetarecallParkAI.xcodeproj -scheme MetarecallParkAI -sdk iphonesimulator -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
       - name: Package simulator app
         run: |
           APP="metarecall-park-ai-ios/build/Build/Products/Debug-iphonesimulator/METARECALL PARK AI.app"
