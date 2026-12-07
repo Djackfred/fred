@@ -1,0 +1,40 @@
+name: Build METARECALL PARK AI iOS Simulator
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "metarecall-park-ai-ios/**"
+      - ".github/workflows/build-park-ai-ios.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: metarecall-park-ai-ios
+        run: xcodegen generate
+      - name: Build for iOS Simulator
+        working-directory: metarecall-park-ai-ios
+        run: xcodebuild -project MetarecallParkAI.xcodeproj -scheme MetarecallParkAI -sdk iphonesimulator -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+      - name: Package simulator app
+        run: |
+          APP="metarecall-park-ai-ios/build/Build/Products/Debug-iphonesimulator/METARECALL PARK AI.app"
+          test -d "$APP"
+          cd "$(dirname "$APP")"
+          ditto -c -k --sequesterRsrc --keepParent "METARECALL PARK AI.app" "$GITHUB_WORKSPACE/METARECALL-PARK-AI-iOS-Simulator.zip"
+      - name: Upload simulator build
+        uses: actions/upload-artifact@v4
+        with:
+          name: METARECALL-PARK-AI-iOS-Simulator
+          path: METARECALL-PARK-AI-iOS-Simulator.zip
+          retention-days: 30
