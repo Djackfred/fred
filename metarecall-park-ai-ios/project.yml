@@ -1,0 +1,27 @@
+name: MetarecallParkAI
+options:
+  bundleIdPrefix: fr.metarecall
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: 5.9
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+targets:
+  MetarecallParkAI:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.metarecall.parkai.ios
+        PRODUCT_NAME: METARECALL PARK AI
+        INFOPLIST_KEY_CFBundleDisplayName: METARECALL PARK AI
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Votre position sert à afficher les départs de stationnement à proximité et à publier un signalement lorsque vous quittez une place."
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
